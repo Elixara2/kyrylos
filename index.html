@@ -3320,7 +3320,7 @@ const ico=(name, cls)=>'<svg class="ico'+(cls?' '+cls:'')+'" aria-hidden="true">
    opened or brought back to the foreground, compare against version.txt. If the
    deploy changed, silently reload. Nothing to ever do by hand on the phone.
    KOS_BUILD is rewritten by deploy.sh at publish time. */
-const KOS_BUILD='20261123-152112';
+const KOS_BUILD='20261202-090734';
 (function(){
   if(KOS_BUILD==='DEV') return;              // local file, nothing to check against
   let checking=false;
@@ -6643,6 +6643,7 @@ const FOOD_DB = {
   'white rice (dry)':{kcal:360,pro:7,carb:79,fat:0.6},
   'red curry simmer sauce':{kcal:74,pro:1.5,carb:7.7,fat:3.8},         // label: Aldi Asia Green Garden red (orange jar), 500g
   'green curry simmer sauce':{kcal:121,pro:1.2,carb:10.2,fat:8.2},      // label: Aldi Asia Green Garden green jar, 500g
+  'curry sauce (red label)':{kcal:121,pro:1.0,carb:10.3,fat:8.3},       // label: Aldi Asia Green Garden red-label jar, 500g (457mg sodium/100g)
   'chia seeds (pro earth)':{kcal:516,pro:20.4,carb:30,fat:32.9},       // label: Pro Earth organic, per 100g (30.5g fibre, 19g omega-3)
   '4 bean mix (drained)':{kcal:100,pro:7,carb:13,fat:0.6},            // est: typical AU 4 bean mix, drained (~240g per 400g can)
 };
@@ -6654,7 +6655,7 @@ const DEFAULT_MEALDEFS = [
   {id:'tunaeggs', emoji:'🍳', name:'Tuna & eggs', ingredients:[
     ING('tuna triple chilli (drained)',70), ING('eggs',200), ING('mayonnaise',15)]},
   {id:'prep', emoji:'🍛', name:'Chicken prep bowl', ingredients:[
-    ING('chicken breast (raw)',350), ING('frozen spinach',83), ING('4 bean mix (drained)',80), ING('white rice (dry)',100), ING('red curry simmer sauce',167), ING('green curry simmer sauce',83)]},
+    ING('chicken breast (raw)',350), ING('frozen spinach',83), ING('4 bean mix (drained)',80), ING('white rice (dry)',100), ING('curry sauce (red label)',333)]},
 ];
 function getMealDefs(){
   const v=kget('diet:mealdefs',null);
@@ -6709,6 +6710,16 @@ function getMealDefs(){
     const sh=v.find(x=>x.id==='shake'), c=sh&&sh.ingredients&&sh.ingredients.find(i=>/chia/i.test(i.name));
     if(c) c.grams=25;
     kset('diet:mealdefs',v); kset('diet:mig:chia25',true);
+  }
+  // one-time: sauce added at eating time - 1/3 red-label jar per half bowl (333g per full bowl)
+  if(v && !kget('diet:mig:redlabel',false)){
+    const p=v.find(x=>x.id==='prep');
+    if(p && p.ingredients){
+      const at=p.ingredients.findIndex(i=>/sauce/i.test(i.name));
+      p.ingredients=p.ingredients.filter(i=>!/sauce/i.test(i.name));
+      p.ingredients.splice(at<0?p.ingredients.length:at,0,ING('curry sauce (red label)',333));
+    }
+    kset('diet:mealdefs',v); kset('diet:mig:redlabel',true);
   }
   return v || JSON.parse(JSON.stringify(DEFAULT_MEALDEFS));
 }

@@ -2,7 +2,7 @@
 <html lang="en" data-look="dark">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-HB6PddPWBm/aPGvMVM457Jaeb9X4dTiUVvfoUA7Yjpw=' 'sha256-E4/YVfJjdDUDRWOiho97HPt6Uh8qI00f6ldD9Iq8W2s=' 'sha256-28NPWk3eman+5E/pq7/cCKfdfQVlJSuVxzWNf7RdMKA='; style-src 'unsafe-inline'; font-src data:; img-src 'self' https: data: blob:; media-src 'self' https: data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://search.openfoodfacts.org https://world.openfoodfacts.org https://super-hq.barraxstore1.workers.dev; frame-src 'self' https://www.youtube-nocookie.com https://drive.google.com https://super-hq.barraxstore1.workers.dev; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-HB6PddPWBm/aPGvMVM457Jaeb9X4dTiUVvfoUA7Yjpw=' 'sha256-Je4ptZAhY+DLzpnUe4T/xyldVOysEuvtVoPrXA1Y/Wo=' 'sha256-28NPWk3eman+5E/pq7/cCKfdfQVlJSuVxzWNf7RdMKA='; style-src 'unsafe-inline'; font-src data:; img-src 'self' https: data: blob:; media-src 'self' https: data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://search.openfoodfacts.org https://world.openfoodfacts.org https://super-hq.barraxstore1.workers.dev; frame-src 'self' https://www.youtube-nocookie.com https://drive.google.com https://super-hq.barraxstore1.workers.dev; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>K-OS</title>
 <meta name="theme-color" content="#090a0c">
@@ -451,7 +451,7 @@ const ico=n=>'<svg class="i" aria-hidden="true"><use href="#i-'+(ICONS[n]?n:'dot
 /* 10-core.js */
 'use strict';
 /* K-OS 2 · core: storage, sync, money encryption, DOM patching, actions */
-const BUILD='20261231-233236', EDITION='personal', MINE=EDITION==='personal';
+const BUILD='20261231-233645', EDITION='personal', MINE=EDITION==='personal';
 const $=(s,r)=>(r||document).querySelector(s), $$=(s,r)=>[...(r||document).querySelectorAll(s)];
 const pad=n=>String(n).padStart(2,'0'), clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), sum=a=>a.reduce((x,y)=>x+y,0);
 const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -1659,7 +1659,7 @@ VIEW.stores=()=>{ if(!hqOn()) return `<div class="hqin"><span class="ic sq" data
   setTimeout(hqLoad,0); const d=hqD(), g=seg(HQR,hqR,'hqr','money'); if(!d) return g+`<p class="empty">${hqSt==='slow'||!navigator.onLine?'HQ can’t be reached right now. It tries again by itself.':'Getting your stores…'}</p>`;
   const a=d.all, live=d.stores.filter(s=>!s.old), part=(t,L)=>L.length?sec(t,L.map(hqRow).join('')):'', st=(v,l)=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`;
   return g+`<div style="margin:22px 0 4px" class="mut">Profit after everything</div><div class="huge" data-c="money" style="color:${hqCol(a)}"><span data-n="${Math.round(a.profit)}" data-f="hq">${hqM(a.profit)}</span></div>
-  <div class="stats" style="margin:20px 0 22px">${st(hqM(a.rev),'revenue')}${st(num(a.ord),'orders')}${st(hqM(a.ads),'on ads')}</div><button class="btn" data-c="money" style="width:100%;margin-bottom:30px" data-do="hqopen">Open HQ</button>`
+  <div class="stats" style="margin:20px 0 22px">${st(hqM(a.rev),'revenue')}${st(num(a.ord),a.ord===1?'order':'orders')}${st(hqM(a.ads),'on ads')}</div><button class="btn" data-c="money" style="width:100%;margin-bottom:30px" data-do="hqopen">Open HQ</button>`
   +part('Shops',live.filter(s=>s.kind!=='digital'))+part('Digital',live.filter(s=>s.kind==='digital'))+(Date.now()-(d._t||0)>18e4?`<p class="mut sm">Last read ${clock(d._t)}</p>`:''); };
 FMT.hq=n=>hqM(n);
 DO.hqr=r=>{ hqR=r; dirtyUI(); hqLoad(r); }; DO.hqopen=id=>openPage('hq',typeof id==='string'?id:'');

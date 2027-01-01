@@ -2,7 +2,7 @@
 <html lang="en" data-look="dark">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-HB6PddPWBm/aPGvMVM457Jaeb9X4dTiUVvfoUA7Yjpw=' 'sha256-K2nYOU2RpYWiHg+cSzRnM3ivX0x+qaVb+eF0NJzIhFc=' 'sha256-28NPWk3eman+5E/pq7/cCKfdfQVlJSuVxzWNf7RdMKA=' 'sha256-KwdhH64nfgZUutuZ5iFp0cfaFULFNEASRFu0RSvXn3w='; style-src 'unsafe-inline'; font-src data:; img-src 'self' https: data: blob:; media-src 'self' https: data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://search.openfoodfacts.org https://world.openfoodfacts.org https://super-hq.barraxstore1.workers.dev; frame-src 'self' https://www.youtube-nocookie.com https://drive.google.com https://super-hq.barraxstore1.workers.dev; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-HB6PddPWBm/aPGvMVM457Jaeb9X4dTiUVvfoUA7Yjpw=' 'sha256-TqJkkjaOCITmecmQokkPd0YnBZ+EB+C/fkaaisdHz0o=' 'sha256-28NPWk3eman+5E/pq7/cCKfdfQVlJSuVxzWNf7RdMKA=' 'sha256-KwdhH64nfgZUutuZ5iFp0cfaFULFNEASRFu0RSvXn3w='; style-src 'unsafe-inline'; font-src data:; img-src 'self' https: data: blob:; media-src 'self' https: data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://search.openfoodfacts.org https://world.openfoodfacts.org https://super-hq.barraxstore1.workers.dev; frame-src 'self' https://www.youtube-nocookie.com https://drive.google.com https://super-hq.barraxstore1.workers.dev; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>K-OS</title>
 <meta name="theme-color" content="#090a0c">
@@ -472,7 +472,7 @@ const ico=n=>'<svg class="i" aria-hidden="true"><use href="#i-'+(ICONS[n]?n:'dot
 /* 10-core.js */
 'use strict';
 /* K-OS 2 · core: storage, sync, money encryption, DOM patching, actions */
-const BUILD='20270101-103056', EDITION='personal', MINE=EDITION==='personal';
+const BUILD='20270101-112925', EDITION='personal', MINE=EDITION==='personal';
 const $=(s,r)=>(r||document).querySelector(s), $$=(s,r)=>[...(r||document).querySelectorAll(s)];
 const pad=n=>String(n).padStart(2,'0'), clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), sum=a=>a.reduce((x,y)=>x+y,0);
 const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -1701,7 +1701,7 @@ function demo(){ const t=dk(), R=(a,b)=>a+Math.random()*(b-a), A=n=>addDays(t,n)
 /* 90-personal.js */
 /* personal edition only: Kyryl's own foods, meals and spaces */
 Object.assign(FOODS_LOCAL,{
-  'moo pro greek yoghurt':{kcal:65,pro:10,carb:5,fat:0.4},            // est: tub says 15g protein/serve, <0.5g fat
+  'moo pro greek yoghurt':{kcal:61.7,pro:9.5,carb:3.4,fat:0.2},         // label of the 2kg tub = Woolworths listing (barcode 9339844020006): 258kJ per 100g, checked 1 Jan 2027
   'frozen blueberries':{kcal:51,pro:0.7,carb:12,fat:0.3},
   'rolled oats':{kcal:375,pro:12.5,carb:58,fat:8.5},
   'earth protein (bulk nutrients)':{kcal:405,pro:75,carb:5,fat:8.3},   // label: 509kJ / 22.5g protein per 30g scoop
@@ -1719,6 +1719,10 @@ Object.assign(FOODS_LOCAL,{
   '4 bean mix (drained)':{kcal:100,pro:7,carb:13,fat:0.6},            // est: typical AU 4 bean mix, drained (~240g per 400g can)
 });
 const ING=(name,grams)=>Object.assign({name,grams},FOODS_LOCAL[name]);
+/* saved meals that still hold the old guess for the yoghurt (65/10/5) get the label's numbers, only after a real sync so nothing newer is overwritten */
+remoteHooks.push(()=>{ if(syncState!=='ok') return; const n='moo pro greek yoghurt', old=i=>i.name===n&&i.kcal===65&&i.pro===10&&i.carb===5, fix=L=>L.map(i=>old(i)?Object.assign({},i,FOODS_LOCAL[n]):i);
+  const M=kget('diet:mealdefs',null); if(Array.isArray(M)&&M.some(m=>(m.ingredients||[]).some(old))) kset('diet:mealdefs',M.map(m=>Object.assign({},m,{ingredients:fix(m.ingredients||[])})));
+  const A=diet(dk()).alt||{}; if(Object.values(A).some(L=>L.some(old))) editDiet(x=>{ for(const k in x.alt) x.alt[k]=fix(x.alt[k]); },dk()); });
 MY.meals = [
   {id:'shake', emoji:'🥤', name:'Morning shake', ingredients:[
     ING('moo pro greek yoghurt',200), ING('frozen blueberries',50), ING('rolled oats',50),

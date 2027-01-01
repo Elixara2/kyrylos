@@ -1,16 +1,1 @@
-{
-  "name": "K-OS",
-  "short_name": "K-OS",
-  "description": "Your life super app — routine, work, gym, rap, diet, goals.",
-  "start_url": "./index.html",
-  "scope": "./",
-  "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#0e1116",
-  "theme_color": "#0e1116",
-  "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
-  ]
-}
+{"start_url": "./index.html", "name": "K-OS", "short_name": "K-OS", "scope": "./", "display": "standalone", "background_color": "#090a0c", "theme_color": "#090a0c", "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}, {"src": "icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}

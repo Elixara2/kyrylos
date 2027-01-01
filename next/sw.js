@@ -1,5 +1,5 @@
 /* K-OS opens with no internet, and always prefers the newest version when there is some */
-const HOME = new URL('./', location).pathname, P = 'kos2-personal-' + HOME + '-', V = P + '20270102-070554'; // one saved copy per address
+const HOME = new URL('./', location).pathname, P = 'kos2-personal-' + HOME + '-', V = P + '20270102-081951'; // one saved copy per address
 const OLD = x => '../' && /^kos2-personal-\d{8}-\d{6}$/.test(x), mine = c => [HOME, HOME + 'index.html'].includes(new URL(c.url).pathname);
 addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.add(new Request('./', { cache: 'reload' })))); skipWaiting(); });
 addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => (x.startsWith(P) && x !== V) || OLD(x)).map(x => caches.delete(x)))).then(() => clients.claim())));

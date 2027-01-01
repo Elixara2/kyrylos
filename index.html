@@ -2,7 +2,7 @@
 <html lang="en" data-look="dark">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-HB6PddPWBm/aPGvMVM457Jaeb9X4dTiUVvfoUA7Yjpw=' 'sha256-4JZaYdSaFVEiNd1h1Q9DcWX2tL6glTkV7xG2YuvN0fk=' 'sha256-28NPWk3eman+5E/pq7/cCKfdfQVlJSuVxzWNf7RdMKA=' 'sha256-CVcwOGSrw8sCYfxY1ESD0mPmsQAPDJQpNcwvncyH+9A='; style-src 'unsafe-inline'; font-src data:; img-src 'self' https: data: blob:; media-src 'self' https: data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://search.openfoodfacts.org https://world.openfoodfacts.org https://super-hq.barraxstore1.workers.dev https://kos-brain.barraxstore1.workers.dev; frame-src 'self' https://www.youtube-nocookie.com https://drive.google.com https://super-hq.barraxstore1.workers.dev; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-HB6PddPWBm/aPGvMVM457Jaeb9X4dTiUVvfoUA7Yjpw=' 'sha256-1p3J0utb2ly0WpZqPDAsEM7IAujUbAJ5EOShTevV4W8=' 'sha256-28NPWk3eman+5E/pq7/cCKfdfQVlJSuVxzWNf7RdMKA=' 'sha256-CVcwOGSrw8sCYfxY1ESD0mPmsQAPDJQpNcwvncyH+9A='; style-src 'unsafe-inline'; font-src data:; img-src 'self' https: data: blob:; media-src 'self' https: data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://search.openfoodfacts.org https://world.openfoodfacts.org https://super-hq.barraxstore1.workers.dev https://kos-brain.barraxstore1.workers.dev; frame-src 'self' https://www.youtube-nocookie.com https://drive.google.com https://super-hq.barraxstore1.workers.dev; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>K-OS</title>
 <meta name="theme-color" content="#090a0c">
@@ -509,7 +509,7 @@ const ico=n=>'<svg class="i" aria-hidden="true"><use href="#i-'+(ICONS[n]?n:'dot
 /* 10-core.js */
 'use strict';
 /* K-OS 2 · core: storage, sync, money encryption, DOM patching, actions */
-const BUILD='20270102-064846', EDITION='personal', MINE=EDITION==='personal';
+const BUILD='20270102-070554', EDITION='personal', MINE=EDITION==='personal';
 const $=(s,r)=>(r||document).querySelector(s), $$=(s,r)=>[...(r||document).querySelectorAll(s)];
 const pad=n=>String(n).padStart(2,'0'), clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), sum=a=>a.reduce((x,y)=>x+y,0);
 const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -1981,7 +1981,8 @@ DO.spopen=async()=>{ const S=KS(); if(!S) return; const r=await quiet(()=>S.open
 
 /* ---------- the widget ---------- */
 let widLast='', widT=0, widOn=0, widCtx=null; const hexes={}; const hexOf=a=>{ const v=getComputedStyle(document.documentElement).getPropertyValue('--'+a).trim(), k=a+v; if(hexes[k]) return hexes[k]; widCtx=widCtx||document.createElement('canvas').getContext('2d'); widCtx.fillStyle='#ad9bff'; widCtx.fillStyle=v; return hexes[k]=widCtx.fillStyle; };
-function widItems(d){ const t=d===dk(); return [...dayBlocks(d).filter(b=>b.area!=='grey').map(b=>({id:b.id,k:'b',t:b.title,s:b.start,e:b.start+b.dur,c:hexOf(b.area),done:b.done,go:'#b='+b.id+'-'+d})),...mOpen().filter(m=>!m.due||m.due<=d).slice(0,8).map(m=>({id:m.id,k:'m',t:m.text,c:hexOf(m.priority&&m.priority!=='none'?priC[m.priority]:'plan'),done:false,go:'missions'})),...(t?missions().filter(m=>m.done&&m.doneAt&&nowTs()-m.doneAt<6e5).map(m=>({id:m.id,k:'m',t:m.text,c:hexOf('plan'),done:true,at:m.doneAt,go:'missions'})):[]),...(on('habits')?habits():[]).filter(h=>hDue(h,d)).map(h=>({id:h.id,k:'h',t:h.label,c:hexOf('habit'),done:hDone(h,d),go:'habits'}))].slice(0,20); }
+/* what has a time or a day comes first, then your habits, then the missions without a day */
+function widItems(d){ const t=d===dk(), M=f=>mOpen().filter(f).slice(0,8).map(m=>({id:m.id,k:'m',t:m.text,c:hexOf(m.priority&&m.priority!=='none'?priC[m.priority]:'plan'),done:false,go:'missions'})); return [...dayBlocks(d).filter(b=>b.area!=='grey').map(b=>({id:b.id,k:'b',t:b.title,s:b.start,e:b.start+b.dur,c:hexOf(b.area),done:b.done,go:'#b='+b.id+'-'+d})),...M(m=>m.due&&m.due<=d),...(t?missions().filter(m=>m.done&&m.doneAt&&nowTs()-m.doneAt<6e5).map(m=>({id:m.id,k:'m',t:m.text,c:hexOf('plan'),done:true,at:m.doneAt,go:'missions'})):[]),...(on('habits')?habits():[]).filter(h=>hDue(h,d)).map(h=>({id:h.id,k:'h',t:h.label,c:hexOf('habit'),done:hDone(h,d),go:'habits'})),...M(m=>!m.due)].slice(0,24); }
 function widData(){ const days={}, food=on('food'), T=food&&targets(); for(let i=0;i<4;i++){ const d=addDays(dk(),i), l=food?T.kcal-(i?0:eaten(d).kcal):0; days[d]={items:widItems(d),water:diet(d).water||0,goal:food?profile().waterMl||0:0,kcal:food?(l<0?'−':'')+num(Math.abs(l)):''}; } const s=on('money')&&lget('widMoney',true)&&!lget('moneyLocked',false)&&safe();
   return {v:1,accent:hexOf('ac'),days,money:s&&s.ready?money(s.left<0?s.left:s.perDay-s.today,0):'',moneyDay:dk(),focus:ts.mode==='idle'?null:{t:(focusM()||{}).text||'Focus time',since:Date.now()-activeMs(),paused:ts.mode==='paused'}}; }
 /* a running session counts by itself on the home screen, so its start is rounded: it must not look like a change every second */

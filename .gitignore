@@ -5,3 +5,13 @@ K-OS.app/
 # mobile/ holds the Android signing keystore (with plaintext passwords) and heavy
 # build output — this repo is PUBLIC (GitHub Pages), so it must never be pushed.
 mobile/
+# test harness + a snapshot of the live store (personal data) — never push
+tests/
+# K-OS 2 source (personal meals) and the unreleased public edition: never push
+next/src/
+next/app/
+next/main/
+next/build.py
+.backups/
+# the K-OS helper on Cloudflare (reminders, AI): deployed with wrangler, never pushed here
+brain/
